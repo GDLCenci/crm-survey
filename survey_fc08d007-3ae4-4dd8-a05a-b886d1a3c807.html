@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Survey - Cenciarini &amp; Co.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,Arial,sans-serif;background:#f0f2f5;margin:0;padding:20px}
+.ct{max-width:700px;margin:0 auto}.hd{background:#2c3e50;color:#fff;padding:24px;border-radius:12px 12px 0 0}
+.hd h1{margin:0;font-size:22px}.hd p{margin:6px 0 0;opacity:.8;font-size:14px}
+.it{background:#fffde7;padding:16px 24px;border:1px solid #e0e0e0;font-size:13px;color:#555;line-height:1.6}
+.lg{background:#f8f9fa;padding:14px 24px;border:1px solid #e0e0e0;border-top:0;font-size:12px;color:#666}
+.lg td{padding:2px 8px 2px 0}.dt{font-size:18px}
+.fa{background:#fff;padding:20px;border:1px solid #e0e0e0;border-top:0}
+.cc{border:2px solid #eee;border-radius:8px;padding:16px;margin-bottom:12px;transition:all .2s}
+.cc.ok{border-color:#2ecc71;background:#f0fff4}
+.ch{display:flex;align-items:flex-start;margin-bottom:10px}
+.cn{background:#2c3e50;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:12px;flex-shrink:0}
+.ci{flex:1}.cd{color:#888;font-size:12px}
+.br{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sb{padding:7px 14px;border:2px solid transparent;border-radius:6px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;opacity:.55}
+.sb:hover{opacity:.85;transform:scale(1.05)}
+.sb.on{opacity:1;border-color:#333;transform:scale(1.1);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tr{display:flex;gap:16px;margin-bottom:8px;font-size:12px;color:#666}
+.ni{width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px}
+.ni:focus{outline:0;border-color:#3498db}
+.sa{background:#f8f9fa;padding:20px;border:1px solid #e0e0e0;border-top:0;border-radius:0 0 12px 12px;text-align:center}
+.su{padding:14px 40px;background:#2c3e50;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+.su:hover{background:#34495e}.su:disabled{background:#bdc3c7;cursor:not-allowed}
+input[type=radio]{margin-right:4px}
+</style></head><body>
+<div class="ct">
+<div class="hd"><h1>CRM Survey</h1><p>Cenciarini &amp; Co. &mdash; 30 contatti da classificare</p></div>
+<div class="it">Gentile Professore,<br><br>per ogni contatto, selezioni il bottone che descrive meglio il Suo rapporto con questa persona. Se desidera aggiungere note, le scriva nel campo di testo. Alla fine prema <b>Invia classificazioni</b>.</div>
+<div class="lg"><b>Legenda:</b><table>
+<tr><td class="dt" style="color:#e74c3c">&#9679;</td><td><b>Inner Circle</b> - ci sentiamo quasi ogni giorno, massima fiducia</td></tr>
+<tr><td class="dt" style="color:#e67e22">&#9679;</td><td><b>Strong</b> - rapporto stretto, ci sentiamo spesso</td></tr>
+<tr><td class="dt" style="color:#f1c40f">&#9679;</td><td><b>Regular</b> - ci sentiamo con regolarita, rapporto consolidato</td></tr>
+<tr><td class="dt" style="color:#2ecc71">&#9679;</td><td><b>Occasional</b> - ci sentiamo ogni tanto, rapporto reale</td></tr>
+<tr><td class="dt" style="color:#3498db">&#9679;</td><td><b>Acquaintance</b> - ci conosciamo, interazione minima</td></tr>
+<tr><td class="dt" style="color:#95a5a6">&#9679;</td><td><b>Cold</b> - connessione LinkedIn, non ci conosciamo</td></tr>
+</table></div>
+<div class="fa"><div class="cc" id="c_c764ec0f-a0bf-45fc-a26e-9e266c66d46e">
+            <div class="ch"><span class="cn">1</span>
+            <div class="ci"><b>Polina Marenkova</b> <a href="https://www.linkedin.com/in/polina-marenkova-78684441" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Senior PM - PM Strategic Plan Implementation @ Generali Italia (Roma, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="c764ec0f-a0bf-45fc-a26e-9e266c66d46e" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="c764ec0f-a0bf-45fc-a26e-9e266c66d46e" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="c764ec0f-a0bf-45fc-a26e-9e266c66d46e" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="c764ec0f-a0bf-45fc-a26e-9e266c66d46e" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="c764ec0f-a0bf-45fc-a26e-9e266c66d46e" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="c764ec0f-a0bf-45fc-a26e-9e266c66d46e" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_c764ec0f-a0bf-45fc-a26e-9e266c66d46e" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_c764ec0f-a0bf-45fc-a26e-9e266c66d46e" value="personal"> Personale</label>
+                <label><input type="radio" name="type_c764ec0f-a0bf-45fc-a26e-9e266c66d46e" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_c764ec0f-a0bf-45fc-a26e-9e266c66d46e" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_946ef12f-6027-401a-b98f-891fe6338a08">
+            <div class="ch"><span class="cn">2</span>
+            <div class="ci"><b>Renato Gritti</b> <a href="https://www.linkedin.com/in/renatogritti" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Management Consulting Partner @ Deloitte (San Paolo, Brazil)</span></div></div>
+            <div class="br"><div class="sb" data-c="946ef12f-6027-401a-b98f-891fe6338a08" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="946ef12f-6027-401a-b98f-891fe6338a08" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="946ef12f-6027-401a-b98f-891fe6338a08" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="946ef12f-6027-401a-b98f-891fe6338a08" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="946ef12f-6027-401a-b98f-891fe6338a08" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="946ef12f-6027-401a-b98f-891fe6338a08" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_946ef12f-6027-401a-b98f-891fe6338a08" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_946ef12f-6027-401a-b98f-891fe6338a08" value="personal"> Personale</label>
+                <label><input type="radio" name="type_946ef12f-6027-401a-b98f-891fe6338a08" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_946ef12f-6027-401a-b98f-891fe6338a08" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_27fdef44-4ee3-4ab4-885a-e9af4568b126">
+            <div class="ch"><span class="cn">3</span>
+            <div class="ci"><b>Jan Mehlhose</b> <a href="https://www.linkedin.com/in/janmehlhose" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">External Advisor / Country Manager @ CNQR Adtech Ltd / TAFT Ultra Management (Dublin, Ireland)</span></div></div>
+            <div class="br"><div class="sb" data-c="27fdef44-4ee3-4ab4-885a-e9af4568b126" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="27fdef44-4ee3-4ab4-885a-e9af4568b126" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="27fdef44-4ee3-4ab4-885a-e9af4568b126" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="27fdef44-4ee3-4ab4-885a-e9af4568b126" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="27fdef44-4ee3-4ab4-885a-e9af4568b126" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="27fdef44-4ee3-4ab4-885a-e9af4568b126" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_27fdef44-4ee3-4ab4-885a-e9af4568b126" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_27fdef44-4ee3-4ab4-885a-e9af4568b126" value="personal"> Personale</label>
+                <label><input type="radio" name="type_27fdef44-4ee3-4ab4-885a-e9af4568b126" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_27fdef44-4ee3-4ab4-885a-e9af4568b126" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_bd633c78-6274-45cf-8be9-35be29c7acef">
+            <div class="ch"><span class="cn">4</span>
+            <div class="ci"><b>Filippo Bosazzi</b> <a href="https://www.linkedin.com/in/filippo-bosazzi-a3631177" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Lawyer @ Studio Legale Ghia (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="bd633c78-6274-45cf-8be9-35be29c7acef" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="bd633c78-6274-45cf-8be9-35be29c7acef" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="bd633c78-6274-45cf-8be9-35be29c7acef" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="bd633c78-6274-45cf-8be9-35be29c7acef" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="bd633c78-6274-45cf-8be9-35be29c7acef" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="bd633c78-6274-45cf-8be9-35be29c7acef" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_bd633c78-6274-45cf-8be9-35be29c7acef" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_bd633c78-6274-45cf-8be9-35be29c7acef" value="personal"> Personale</label>
+                <label><input type="radio" name="type_bd633c78-6274-45cf-8be9-35be29c7acef" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_bd633c78-6274-45cf-8be9-35be29c7acef" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_b943c4c4-2962-42e5-9f7e-3a327853879e">
+            <div class="ch"><span class="cn">5</span>
+            <div class="ci"><b>Alessandro Turina</b> <a href="https://www.linkedin.com/in/alessandro-turina-53885045" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Principal Associate @ IBFD (Amsterdam, Netherlands)</span></div></div>
+            <div class="br"><div class="sb" data-c="b943c4c4-2962-42e5-9f7e-3a327853879e" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="b943c4c4-2962-42e5-9f7e-3a327853879e" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="b943c4c4-2962-42e5-9f7e-3a327853879e" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="b943c4c4-2962-42e5-9f7e-3a327853879e" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="b943c4c4-2962-42e5-9f7e-3a327853879e" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="b943c4c4-2962-42e5-9f7e-3a327853879e" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_b943c4c4-2962-42e5-9f7e-3a327853879e" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_b943c4c4-2962-42e5-9f7e-3a327853879e" value="personal"> Personale</label>
+                <label><input type="radio" name="type_b943c4c4-2962-42e5-9f7e-3a327853879e" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_b943c4c4-2962-42e5-9f7e-3a327853879e" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_d87fd611-74b0-4bbf-8177-35e6695c3160">
+            <div class="ch"><span class="cn">6</span>
+            <div class="ci"><b>Ludmilla Figueiredo</b> <a href="https://www.linkedin.com/in/ludmillafigueiredo" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Project Manager Business Development @ BYOND ASIA (Dubai, United Arab Emirates)</span></div></div>
+            <div class="br"><div class="sb" data-c="d87fd611-74b0-4bbf-8177-35e6695c3160" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="d87fd611-74b0-4bbf-8177-35e6695c3160" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="d87fd611-74b0-4bbf-8177-35e6695c3160" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="d87fd611-74b0-4bbf-8177-35e6695c3160" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="d87fd611-74b0-4bbf-8177-35e6695c3160" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="d87fd611-74b0-4bbf-8177-35e6695c3160" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_d87fd611-74b0-4bbf-8177-35e6695c3160" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_d87fd611-74b0-4bbf-8177-35e6695c3160" value="personal"> Personale</label>
+                <label><input type="radio" name="type_d87fd611-74b0-4bbf-8177-35e6695c3160" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_d87fd611-74b0-4bbf-8177-35e6695c3160" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_612620e7-f857-45d5-89de-90727515c89c">
+            <div class="ch"><span class="cn">7</span>
+            <div class="ci"><b>Antonio Bramante</b> <a href="https://www.linkedin.com/in/antonio-bramante-3851a15b" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Investment Advisor @ IP Bramante (Abu Dhabi, United Arab Emirates)</span></div></div>
+            <div class="br"><div class="sb" data-c="612620e7-f857-45d5-89de-90727515c89c" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="612620e7-f857-45d5-89de-90727515c89c" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="612620e7-f857-45d5-89de-90727515c89c" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="612620e7-f857-45d5-89de-90727515c89c" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="612620e7-f857-45d5-89de-90727515c89c" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="612620e7-f857-45d5-89de-90727515c89c" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_612620e7-f857-45d5-89de-90727515c89c" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_612620e7-f857-45d5-89de-90727515c89c" value="personal"> Personale</label>
+                <label><input type="radio" name="type_612620e7-f857-45d5-89de-90727515c89c" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_612620e7-f857-45d5-89de-90727515c89c" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_2dafb7b8-84c9-40e0-a6c9-3f709b89df9f">
+            <div class="ch"><span class="cn">8</span>
+            <div class="ci"><b>Federico Cappelletti</b> <a href="https://www.linkedin.com/in/federico-cappelletti-97816424" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Director of Strategy and M&A @ TE Connectivity (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" value="personal"> Personale</label>
+                <label><input type="radio" name="type_2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_2dafb7b8-84c9-40e0-a6c9-3f709b89df9f" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_7436c994-5ee1-4f32-b30f-cc7d9574981e">
+            <div class="ch"><span class="cn">9</span>
+            <div class="ci"><b>Antonella Liuzzi</b> <a href="https://www.linkedin.com/in/antonella-liuzzi-0b0ba44a" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Associate Researcher / Program Coordinator MCF @ SDA Bocconi / Greenblu Hotels & Resorts (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="7436c994-5ee1-4f32-b30f-cc7d9574981e" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="7436c994-5ee1-4f32-b30f-cc7d9574981e" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="7436c994-5ee1-4f32-b30f-cc7d9574981e" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="7436c994-5ee1-4f32-b30f-cc7d9574981e" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="7436c994-5ee1-4f32-b30f-cc7d9574981e" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="7436c994-5ee1-4f32-b30f-cc7d9574981e" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_7436c994-5ee1-4f32-b30f-cc7d9574981e" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_7436c994-5ee1-4f32-b30f-cc7d9574981e" value="personal"> Personale</label>
+                <label><input type="radio" name="type_7436c994-5ee1-4f32-b30f-cc7d9574981e" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_7436c994-5ee1-4f32-b30f-cc7d9574981e" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_798c9229-fa15-43b7-a14a-5341d2d4a398">
+            <div class="ch"><span class="cn">10</span>
+            <div class="ci"><b>Stefano Perfetti</b> <a href="https://www.linkedin.com/in/stefanoperfetti" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Chief Technology and Marketing Officer @ FHP Holding portuale (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="798c9229-fa15-43b7-a14a-5341d2d4a398" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="798c9229-fa15-43b7-a14a-5341d2d4a398" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="798c9229-fa15-43b7-a14a-5341d2d4a398" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="798c9229-fa15-43b7-a14a-5341d2d4a398" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="798c9229-fa15-43b7-a14a-5341d2d4a398" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="798c9229-fa15-43b7-a14a-5341d2d4a398" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_798c9229-fa15-43b7-a14a-5341d2d4a398" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_798c9229-fa15-43b7-a14a-5341d2d4a398" value="personal"> Personale</label>
+                <label><input type="radio" name="type_798c9229-fa15-43b7-a14a-5341d2d4a398" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_798c9229-fa15-43b7-a14a-5341d2d4a398" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_9e8dc050-c916-4a76-8daa-dc13345fb9ce">
+            <div class="ch"><span class="cn">11</span>
+            <div class="ci"><b>Akash N Karopadi</b> <a href="https://www.linkedin.com/in/akashnk" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Principal @ Alira Health (Atlanta, United States)</span></div></div>
+            <div class="br"><div class="sb" data-c="9e8dc050-c916-4a76-8daa-dc13345fb9ce" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="9e8dc050-c916-4a76-8daa-dc13345fb9ce" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="9e8dc050-c916-4a76-8daa-dc13345fb9ce" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="9e8dc050-c916-4a76-8daa-dc13345fb9ce" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="9e8dc050-c916-4a76-8daa-dc13345fb9ce" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="9e8dc050-c916-4a76-8daa-dc13345fb9ce" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_9e8dc050-c916-4a76-8daa-dc13345fb9ce" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_9e8dc050-c916-4a76-8daa-dc13345fb9ce" value="personal"> Personale</label>
+                <label><input type="radio" name="type_9e8dc050-c916-4a76-8daa-dc13345fb9ce" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_9e8dc050-c916-4a76-8daa-dc13345fb9ce" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_6c008f44-acce-4283-95bc-6bd180463fca">
+            <div class="ch"><span class="cn">12</span>
+            <div class="ci"><b>Paolo Stefanini</b> <a href="https://www.linkedin.com/in/paolostefanini" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Senior Advisor and Transformation Leader @ Investment Gist (Miami-Fort Lauderdale, United States)</span></div></div>
+            <div class="br"><div class="sb" data-c="6c008f44-acce-4283-95bc-6bd180463fca" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="6c008f44-acce-4283-95bc-6bd180463fca" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="6c008f44-acce-4283-95bc-6bd180463fca" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="6c008f44-acce-4283-95bc-6bd180463fca" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="6c008f44-acce-4283-95bc-6bd180463fca" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="6c008f44-acce-4283-95bc-6bd180463fca" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_6c008f44-acce-4283-95bc-6bd180463fca" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_6c008f44-acce-4283-95bc-6bd180463fca" value="personal"> Personale</label>
+                <label><input type="radio" name="type_6c008f44-acce-4283-95bc-6bd180463fca" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_6c008f44-acce-4283-95bc-6bd180463fca" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_5830b098-6041-43d1-8d6c-581dad79dda5">
+            <div class="ch"><span class="cn">13</span>
+            <div class="ci"><b>Luca Coda Zabetta</b> <a href="https://www.linkedin.com/in/luca-coda-zabetta-59a46b80" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Vice President - Infrastructure & Energy Finance @ HSBC (Sydney, Australia)</span></div></div>
+            <div class="br"><div class="sb" data-c="5830b098-6041-43d1-8d6c-581dad79dda5" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="5830b098-6041-43d1-8d6c-581dad79dda5" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="5830b098-6041-43d1-8d6c-581dad79dda5" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="5830b098-6041-43d1-8d6c-581dad79dda5" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="5830b098-6041-43d1-8d6c-581dad79dda5" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="5830b098-6041-43d1-8d6c-581dad79dda5" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_5830b098-6041-43d1-8d6c-581dad79dda5" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_5830b098-6041-43d1-8d6c-581dad79dda5" value="personal"> Personale</label>
+                <label><input type="radio" name="type_5830b098-6041-43d1-8d6c-581dad79dda5" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_5830b098-6041-43d1-8d6c-581dad79dda5" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_67481fe6-6a82-4c94-bc75-1352f06086bb">
+            <div class="ch"><span class="cn">14</span>
+            <div class="ci"><b>Juan Francisco Reyes Calvo</b> <a href="https://www.linkedin.com/in/juan-francisco-reyes-calvo-6688a0130" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Business Development & Investor Relations Manager @ Capital Oriental (Montevideo, Uruguay)</span></div></div>
+            <div class="br"><div class="sb" data-c="67481fe6-6a82-4c94-bc75-1352f06086bb" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="67481fe6-6a82-4c94-bc75-1352f06086bb" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="67481fe6-6a82-4c94-bc75-1352f06086bb" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="67481fe6-6a82-4c94-bc75-1352f06086bb" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="67481fe6-6a82-4c94-bc75-1352f06086bb" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="67481fe6-6a82-4c94-bc75-1352f06086bb" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_67481fe6-6a82-4c94-bc75-1352f06086bb" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_67481fe6-6a82-4c94-bc75-1352f06086bb" value="personal"> Personale</label>
+                <label><input type="radio" name="type_67481fe6-6a82-4c94-bc75-1352f06086bb" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_67481fe6-6a82-4c94-bc75-1352f06086bb" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_ece835dd-954a-41c3-927a-a3df5e8a8a3a">
+            <div class="ch"><span class="cn">15</span>
+            <div class="ci"><b>David Massobrio</b> <a href="https://www.linkedin.com/in/david-massobrio-36960334" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Director, Team Lead - Research & Analytics Specialist @ Fitch Solutions (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="ece835dd-954a-41c3-927a-a3df5e8a8a3a" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="ece835dd-954a-41c3-927a-a3df5e8a8a3a" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="ece835dd-954a-41c3-927a-a3df5e8a8a3a" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="ece835dd-954a-41c3-927a-a3df5e8a8a3a" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="ece835dd-954a-41c3-927a-a3df5e8a8a3a" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="ece835dd-954a-41c3-927a-a3df5e8a8a3a" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_ece835dd-954a-41c3-927a-a3df5e8a8a3a" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_ece835dd-954a-41c3-927a-a3df5e8a8a3a" value="personal"> Personale</label>
+                <label><input type="radio" name="type_ece835dd-954a-41c3-927a-a3df5e8a8a3a" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_ece835dd-954a-41c3-927a-a3df5e8a8a3a" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_3ebdcf1f-055c-49d2-b22a-3fa9c9382453">
+            <div class="ch"><span class="cn">16</span>
+            <div class="ci"><b>Jon Larkin</b> <a href="https://www.linkedin.com/in/jon-larkin-6974851b" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Senior Technical Program Manager @ Ring (Cambridge, United Kingdom)</span></div></div>
+            <div class="br"><div class="sb" data-c="3ebdcf1f-055c-49d2-b22a-3fa9c9382453" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="3ebdcf1f-055c-49d2-b22a-3fa9c9382453" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="3ebdcf1f-055c-49d2-b22a-3fa9c9382453" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="3ebdcf1f-055c-49d2-b22a-3fa9c9382453" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="3ebdcf1f-055c-49d2-b22a-3fa9c9382453" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="3ebdcf1f-055c-49d2-b22a-3fa9c9382453" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_3ebdcf1f-055c-49d2-b22a-3fa9c9382453" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_3ebdcf1f-055c-49d2-b22a-3fa9c9382453" value="personal"> Personale</label>
+                <label><input type="radio" name="type_3ebdcf1f-055c-49d2-b22a-3fa9c9382453" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_3ebdcf1f-055c-49d2-b22a-3fa9c9382453" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_cfe10a7e-e9af-4006-bf43-41993839afb0">
+            <div class="ch"><span class="cn">17</span>
+            <div class="ci"><b>Andrea Venezia</b> <a href="https://www.linkedin.com/in/andrea-venezia-b3426810" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Consultant: Mergers, Acquisitions and Corporate Finance @ Independent Advisor (Bologna, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="cfe10a7e-e9af-4006-bf43-41993839afb0" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="cfe10a7e-e9af-4006-bf43-41993839afb0" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="cfe10a7e-e9af-4006-bf43-41993839afb0" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="cfe10a7e-e9af-4006-bf43-41993839afb0" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="cfe10a7e-e9af-4006-bf43-41993839afb0" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="cfe10a7e-e9af-4006-bf43-41993839afb0" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_cfe10a7e-e9af-4006-bf43-41993839afb0" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_cfe10a7e-e9af-4006-bf43-41993839afb0" value="personal"> Personale</label>
+                <label><input type="radio" name="type_cfe10a7e-e9af-4006-bf43-41993839afb0" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_cfe10a7e-e9af-4006-bf43-41993839afb0" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_00bbcc01-cd2c-43a0-8083-bef452339d5a">
+            <div class="ch"><span class="cn">18</span>
+            <div class="ci"><b>Birgitta Elfversson</b> <a href="https://www.linkedin.com/in/birgitta-elfversson-686379" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Chairman of the Board @ Generate Group</span></div></div>
+            <div class="br"><div class="sb" data-c="00bbcc01-cd2c-43a0-8083-bef452339d5a" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="00bbcc01-cd2c-43a0-8083-bef452339d5a" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="00bbcc01-cd2c-43a0-8083-bef452339d5a" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="00bbcc01-cd2c-43a0-8083-bef452339d5a" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="00bbcc01-cd2c-43a0-8083-bef452339d5a" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="00bbcc01-cd2c-43a0-8083-bef452339d5a" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_00bbcc01-cd2c-43a0-8083-bef452339d5a" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_00bbcc01-cd2c-43a0-8083-bef452339d5a" value="personal"> Personale</label>
+                <label><input type="radio" name="type_00bbcc01-cd2c-43a0-8083-bef452339d5a" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_00bbcc01-cd2c-43a0-8083-bef452339d5a" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_86ecedb1-e527-41f7-b2ef-97c923b0041c">
+            <div class="ch"><span class="cn">19</span>
+            <div class="ci"><b>Federico Kluzer</b> <a href="https://www.linkedin.com/in/federico-kluzer-2123b949" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Co-Founder @ OneCheck</span></div></div>
+            <div class="br"><div class="sb" data-c="86ecedb1-e527-41f7-b2ef-97c923b0041c" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="86ecedb1-e527-41f7-b2ef-97c923b0041c" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="86ecedb1-e527-41f7-b2ef-97c923b0041c" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="86ecedb1-e527-41f7-b2ef-97c923b0041c" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="86ecedb1-e527-41f7-b2ef-97c923b0041c" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="86ecedb1-e527-41f7-b2ef-97c923b0041c" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_86ecedb1-e527-41f7-b2ef-97c923b0041c" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_86ecedb1-e527-41f7-b2ef-97c923b0041c" value="personal"> Personale</label>
+                <label><input type="radio" name="type_86ecedb1-e527-41f7-b2ef-97c923b0041c" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_86ecedb1-e527-41f7-b2ef-97c923b0041c" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_260ef6df-dd13-49b8-a0f9-182d886ae23b">
+            <div class="ch"><span class="cn">20</span>
+            <div class="ci"><b>Jamie Mitchell</b> <a href="https://www.linkedin.com/in/jamie-mitchell-10160952" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Owner @ Glamper Camper Storage (Dallas-Fort Worth, United States)</span></div></div>
+            <div class="br"><div class="sb" data-c="260ef6df-dd13-49b8-a0f9-182d886ae23b" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="260ef6df-dd13-49b8-a0f9-182d886ae23b" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="260ef6df-dd13-49b8-a0f9-182d886ae23b" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="260ef6df-dd13-49b8-a0f9-182d886ae23b" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="260ef6df-dd13-49b8-a0f9-182d886ae23b" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="260ef6df-dd13-49b8-a0f9-182d886ae23b" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_260ef6df-dd13-49b8-a0f9-182d886ae23b" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_260ef6df-dd13-49b8-a0f9-182d886ae23b" value="personal"> Personale</label>
+                <label><input type="radio" name="type_260ef6df-dd13-49b8-a0f9-182d886ae23b" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_260ef6df-dd13-49b8-a0f9-182d886ae23b" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_df3aa8f1-6f42-4b09-8074-c1f6015592aa">
+            <div class="ch"><span class="cn">21</span>
+            <div class="ci"><b>Joel Aeschlimann</b> <a href="https://www.linkedin.com/in/joelaeschlimann" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">International Sponsorship Manager @ Rolex (Ginevra, Switzerland)</span></div></div>
+            <div class="br"><div class="sb" data-c="df3aa8f1-6f42-4b09-8074-c1f6015592aa" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="df3aa8f1-6f42-4b09-8074-c1f6015592aa" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="df3aa8f1-6f42-4b09-8074-c1f6015592aa" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="df3aa8f1-6f42-4b09-8074-c1f6015592aa" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="df3aa8f1-6f42-4b09-8074-c1f6015592aa" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="df3aa8f1-6f42-4b09-8074-c1f6015592aa" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_df3aa8f1-6f42-4b09-8074-c1f6015592aa" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_df3aa8f1-6f42-4b09-8074-c1f6015592aa" value="personal"> Personale</label>
+                <label><input type="radio" name="type_df3aa8f1-6f42-4b09-8074-c1f6015592aa" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_df3aa8f1-6f42-4b09-8074-c1f6015592aa" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_6f1abfe3-7647-48a5-ad15-72127e6e9361">
+            <div class="ch"><span class="cn">22</span>
+            <div class="ci"><b>Alan Fusetto</b> <a href="https://www.linkedin.com/in/alan-fusetto-73266533" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Assistant Dean For Experiential Learning & Strategic Engagements @ The American University of Rome (Roma, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="6f1abfe3-7647-48a5-ad15-72127e6e9361" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="6f1abfe3-7647-48a5-ad15-72127e6e9361" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="6f1abfe3-7647-48a5-ad15-72127e6e9361" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="6f1abfe3-7647-48a5-ad15-72127e6e9361" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="6f1abfe3-7647-48a5-ad15-72127e6e9361" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="6f1abfe3-7647-48a5-ad15-72127e6e9361" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_6f1abfe3-7647-48a5-ad15-72127e6e9361" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_6f1abfe3-7647-48a5-ad15-72127e6e9361" value="personal"> Personale</label>
+                <label><input type="radio" name="type_6f1abfe3-7647-48a5-ad15-72127e6e9361" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_6f1abfe3-7647-48a5-ad15-72127e6e9361" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_2adb07e4-7f76-4521-aad0-056e4f684043">
+            <div class="ch"><span class="cn">23</span>
+            <div class="ci"><b>Ângelo Bozeda</b> <a href="https://www.linkedin.com/in/angelo-bozeda" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Sr Manager - AI Strategy @ Bradesco (San Paolo, Brasile)</span></div></div>
+            <div class="br"><div class="sb" data-c="2adb07e4-7f76-4521-aad0-056e4f684043" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="2adb07e4-7f76-4521-aad0-056e4f684043" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="2adb07e4-7f76-4521-aad0-056e4f684043" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="2adb07e4-7f76-4521-aad0-056e4f684043" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="2adb07e4-7f76-4521-aad0-056e4f684043" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="2adb07e4-7f76-4521-aad0-056e4f684043" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_2adb07e4-7f76-4521-aad0-056e4f684043" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_2adb07e4-7f76-4521-aad0-056e4f684043" value="personal"> Personale</label>
+                <label><input type="radio" name="type_2adb07e4-7f76-4521-aad0-056e4f684043" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_2adb07e4-7f76-4521-aad0-056e4f684043" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_df975764-c090-49c8-8e84-8ae6ae57b759">
+            <div class="ch"><span class="cn">24</span>
+            <div class="ci"><b>Julian Stauffer</b> <a href="https://www.linkedin.com/in/julianstauffer" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Chief Executive Officer @ Waldner North America (Wichita, United States)</span></div></div>
+            <div class="br"><div class="sb" data-c="df975764-c090-49c8-8e84-8ae6ae57b759" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="df975764-c090-49c8-8e84-8ae6ae57b759" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="df975764-c090-49c8-8e84-8ae6ae57b759" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="df975764-c090-49c8-8e84-8ae6ae57b759" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="df975764-c090-49c8-8e84-8ae6ae57b759" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="df975764-c090-49c8-8e84-8ae6ae57b759" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_df975764-c090-49c8-8e84-8ae6ae57b759" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_df975764-c090-49c8-8e84-8ae6ae57b759" value="personal"> Personale</label>
+                <label><input type="radio" name="type_df975764-c090-49c8-8e84-8ae6ae57b759" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_df975764-c090-49c8-8e84-8ae6ae57b759" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_0054eaae-e589-4665-99b6-2931a1c8b938">
+            <div class="ch"><span class="cn">25</span>
+            <div class="ci"><b>Dmitry Korobkov</b> <a href="https://www.linkedin.com/in/dmitry-korobkov" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Founder @ Gabriel Worldwide (Abu Dhabi, United Arab Emirates)</span></div></div>
+            <div class="br"><div class="sb" data-c="0054eaae-e589-4665-99b6-2931a1c8b938" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="0054eaae-e589-4665-99b6-2931a1c8b938" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="0054eaae-e589-4665-99b6-2931a1c8b938" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="0054eaae-e589-4665-99b6-2931a1c8b938" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="0054eaae-e589-4665-99b6-2931a1c8b938" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="0054eaae-e589-4665-99b6-2931a1c8b938" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_0054eaae-e589-4665-99b6-2931a1c8b938" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_0054eaae-e589-4665-99b6-2931a1c8b938" value="personal"> Personale</label>
+                <label><input type="radio" name="type_0054eaae-e589-4665-99b6-2931a1c8b938" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_0054eaae-e589-4665-99b6-2931a1c8b938" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_dfe1ed78-e48f-4e7e-8aeb-8370207383d6">
+            <div class="ch"><span class="cn">26</span>
+            <div class="ci"><b>Donatella Angeletti</b> <a href="https://www.linkedin.com/in/donatella-angeletti-54b6a857" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">General Manager @ GSA Tax&Tech (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="dfe1ed78-e48f-4e7e-8aeb-8370207383d6" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="dfe1ed78-e48f-4e7e-8aeb-8370207383d6" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="dfe1ed78-e48f-4e7e-8aeb-8370207383d6" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="dfe1ed78-e48f-4e7e-8aeb-8370207383d6" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="dfe1ed78-e48f-4e7e-8aeb-8370207383d6" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="dfe1ed78-e48f-4e7e-8aeb-8370207383d6" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_dfe1ed78-e48f-4e7e-8aeb-8370207383d6" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_dfe1ed78-e48f-4e7e-8aeb-8370207383d6" value="personal"> Personale</label>
+                <label><input type="radio" name="type_dfe1ed78-e48f-4e7e-8aeb-8370207383d6" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_dfe1ed78-e48f-4e7e-8aeb-8370207383d6" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_0010af98-9b71-4340-ac9e-a4812ae09728">
+            <div class="ch"><span class="cn">27</span>
+            <div class="ci"><b>Mia Bourgeois</b> <a href="https://www.linkedin.com/in/miabourgeois" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Director @ Excelsior Development Ltd (Hong Kong, Hong Kong)</span></div></div>
+            <div class="br"><div class="sb" data-c="0010af98-9b71-4340-ac9e-a4812ae09728" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="0010af98-9b71-4340-ac9e-a4812ae09728" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="0010af98-9b71-4340-ac9e-a4812ae09728" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="0010af98-9b71-4340-ac9e-a4812ae09728" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="0010af98-9b71-4340-ac9e-a4812ae09728" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="0010af98-9b71-4340-ac9e-a4812ae09728" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_0010af98-9b71-4340-ac9e-a4812ae09728" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_0010af98-9b71-4340-ac9e-a4812ae09728" value="personal"> Personale</label>
+                <label><input type="radio" name="type_0010af98-9b71-4340-ac9e-a4812ae09728" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_0010af98-9b71-4340-ac9e-a4812ae09728" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_d8f20e71-abae-44ba-a6e4-b77cd02b806e">
+            <div class="ch"><span class="cn">28</span>
+            <div class="ci"><b>Giovanni Menozzi</b> <a href="https://www.linkedin.com/in/giovanni-menozzi-2597214a" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Chief Executive Officer @ Dreamfarm foods (Milano, Italy)</span></div></div>
+            <div class="br"><div class="sb" data-c="d8f20e71-abae-44ba-a6e4-b77cd02b806e" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="d8f20e71-abae-44ba-a6e4-b77cd02b806e" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="d8f20e71-abae-44ba-a6e4-b77cd02b806e" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="d8f20e71-abae-44ba-a6e4-b77cd02b806e" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="d8f20e71-abae-44ba-a6e4-b77cd02b806e" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="d8f20e71-abae-44ba-a6e4-b77cd02b806e" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_d8f20e71-abae-44ba-a6e4-b77cd02b806e" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_d8f20e71-abae-44ba-a6e4-b77cd02b806e" value="personal"> Personale</label>
+                <label><input type="radio" name="type_d8f20e71-abae-44ba-a6e4-b77cd02b806e" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_d8f20e71-abae-44ba-a6e4-b77cd02b806e" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_c1584dfc-c209-4fcb-9a0d-ea1f87e3f659">
+            <div class="ch"><span class="cn">29</span>
+            <div class="ci"><b>Niraj Sinha</b> <a href="https://www.linkedin.com/in/niraj-sinha" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">CEO @ Maple Diversity Communications (Toronto, Canada)</span></div></div>
+            <div class="br"><div class="sb" data-c="c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" value="personal"> Personale</label>
+                <label><input type="radio" name="type_c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_c1584dfc-c209-4fcb-9a0d-ea1f87e3f659" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div><div class="cc" id="c_fe990abb-2c00-41ff-9a63-8d0aa1cfdb47">
+            <div class="ch"><span class="cn">30</span>
+            <div class="ci"><b>Jam Pathirana</b> <a href="https://www.linkedin.com/in/jampathirana" target="_blank" style="color:#0077b5;font-size:12px">LinkedIn ↗</a><br><span class="cd">Founder, CEO @ B dynamic Group (Sydney, Australia)</span></div></div>
+            <div class="br"><div class="sb" data-c="fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" data-v="inner_circle" style="background:#e74c3c">Inner Circle</div><div class="sb" data-c="fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" data-v="strong" style="background:#e67e22">Strong</div><div class="sb" data-c="fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" data-v="regular" style="background:#f1c40f">Regular</div><div class="sb" data-c="fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" data-v="occasional" style="background:#2ecc71">Occasional</div><div class="sb" data-c="fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" data-v="acquaintance" style="background:#3498db">Acquaintance</div><div class="sb" data-c="fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" data-v="cold" style="background:#95a5a6">Cold</div></div>
+            <div class="tr">
+                <label><input type="radio" name="type_fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" value="professional" checked> Professionale</label>
+                <label><input type="radio" name="type_fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" value="personal"> Personale</label>
+                <label><input type="radio" name="type_fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" value="both"> Entrambi</label>
+            </div>
+            <input type="text" id="notes_fe990abb-2c00-41ff-9a63-8d0aa1cfdb47" placeholder="Note su questo contatto (opzionale)" class="ni">
+        </div></div>
+<div class="sa"><button class="su" id="sb" disabled onclick="submitSurvey()">Invia classificazioni</button>
+<p style="margin:8px 0 0;font-size:12px;color:#aaa" id="st">Selezioni almeno un contatto</p></div>
+</div>
+<script>
+var SUPA_URL = "https://iczuqevgsriylgdcrojv.supabase.co";
+var SUPA_KEY = "sb_publishable_C_9b__iLlHZpvFV7pH6mZw_PGuVEc93";
+var selections = {};
+
+document.querySelectorAll('.sb').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        var cid = btn.dataset.c;
+        document.querySelectorAll('.sb[data-c="'+cid+'"]').forEach(function(b){ b.classList.remove('on') });
+        btn.classList.add('on');
+        selections[cid] = btn.dataset.v;
+        document.getElementById('c_'+cid).classList.add('ok');
+        var n = Object.keys(selections).length;
+        document.getElementById('sb').disabled = n === 0;
+        document.getElementById('st').textContent = n + ' classificat' + (n===1?'o':'i');
+    });
+});
+
+async function submitSurvey() {
+    document.getElementById('sb').disabled = true;
+    document.getElementById('st').textContent = 'Invio in corso...';
+    try {
+        for (var cid in selections) {
+            var strength = selections[cid];
+            var typeEl = document.querySelector('input[name="type_'+cid+'"]:checked');
+            var type = typeEl ? typeEl.value : 'professional';
+            var notes = document.getElementById('notes_'+cid).value.trim();
+
+            var rc = await fetch(SUPA_URL + '/rest/v1/rpc/set_contact_relationship', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},
+                body: JSON.stringify({p_contact_id:cid,p_strength:strength,p_type:type})
+            });
+            if (!rc.ok) { throw new Error('classificazione non salvata (' + rc.status + ')'); }
+
+            if (notes) {
+                // La nota passa da una funzione dedicata, non da una PATCH sulla
+                // tabella: la protezione per riga scarta le scritture dirette del
+                // ruolo pubblico senza dire nulla, e per mesi le note del Prof si
+                // sono perse in silenzio. La funzione accoda invece di sovrascrivere.
+                var rn = await fetch(SUPA_URL + '/rest/v1/rpc/set_contact_note', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},
+                    body: JSON.stringify({p_contact_id:cid, p_nota:notes})
+                });
+                if (!rn.ok) { throw new Error('nota non salvata (' + rn.status + ')'); }
+            }
+        }
+        document.querySelector('.ct').innerHTML = '<div style="text-align:center;padding:60px"><h2 style="color:#2ecc71">&#10003; ' + Object.keys(selections).length + ' contatti aggiornati</h2><p>Grazie Professore! Le classificazioni sono state salvate nel CRM.</p><p style="color:#aaa;font-size:12px">Puo chiudere questa pagina.</p></div>';
+    } catch(e) {
+        document.getElementById('st').textContent = 'Errore: ' + e.message;
+        document.getElementById('sb').disabled = false;
+    }
+}
+</script></body></html>
